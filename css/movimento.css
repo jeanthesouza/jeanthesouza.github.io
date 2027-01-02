@@ -1,0 +1,52 @@
+/* Movimento da página. Para desligar tudo: remova este arquivo e js/movimento.js do index.html.
+   A classe .anima só é posta pelo script, então sem JavaScript o conteúdo aparece normalmente. */
+body,header,.card,ol li,.path li{transition:background-color .3s,border-color .3s,color .3s}
+
+/* topo: sombra ao rolar e item da seção atual */
+header.rolou{box-shadow:0 8px 24px rgba(10,6,30,.18)}
+nav a{transition:background-color .2s,color .2s}
+nav a.atual{background:var(--card);color:var(--accent)}
+
+/* apresentação: luz suave ao fundo e anel girando na foto */
+.profile{position:relative;isolation:isolate}
+.profile::before{content:"";position:absolute;z-index:-1;right:0;top:10%;width:min(460px,80%);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 26%,transparent),transparent)}
+.foto{position:relative;justify-self:center;width:100%;max-width:370px;aspect-ratio:1;padding:7px}
+.foto::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--accent),transparent 30%,var(--accent) 55%,transparent 80%,var(--accent));-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,#0000 calc(100% - 3px),#000 calc(100% - 2px))}
+.profile .foto img{display:block;width:100%;max-width:none;border:0}
+
+/* botões e cartões respondem ao mouse e ao toque */
+.btn{transition:transform .2s ease,filter .2s,box-shadow .2s}
+.btn.primary:hover{box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 35%,transparent)}
+.btn:active{transform:scale(.97)}
+.card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s,background-color .3s}
+.card a{display:inline-flex;align-self:flex-start}
+@media(hover:hover){
+  .btn:hover{transform:translateY(-2px)}
+  .card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 16px 32px rgba(20,8,60,.22);background-image:radial-gradient(260px circle at var(--mx,50%) var(--my,0),color-mix(in srgb,var(--accent) 14%,transparent),transparent 70%)}
+  .card a{transition:translate .2s ease}
+  .card:hover a{translate:4px 0}
+}
+
+/* passos: uma barra percorre 1, 2 e 3 em sequência */
+ol li{position:relative;overflow:hidden}
+ol li::after{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:var(--accent);transform-origin:left}
+
+@media(max-width:800px){.profile .foto{order:-1;max-width:250px}.profile::before{right:10%;top:0}}
+
+@media(prefers-reduced-motion:no-preference){
+  .foto::before{animation:girar 14s linear infinite}
+  .profile::before{animation:respirar 9s ease-in-out infinite alternate}
+  /* entrada ao rolar: usa opacity e translate, para não brigar com o efeito do mouse */
+  .anima .surge{opacity:0}
+  .anima .surge.visto{animation:surgir .6s cubic-bezier(.2,.7,.2,1) var(--atraso,0s) both}
+  .anima ol li::after{transform:scaleX(0)}
+  .anima ol li.visto::after{animation:encher .5s ease-out calc(var(--atraso,0s) + .35s) both}
+  .anima ol li.visto::before{animation:acender .4s ease-out calc(var(--atraso,0s) + .7s) both}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@keyframes girar{to{rotate:1turn}}
+@keyframes respirar{from{scale:.92;opacity:.65}to{scale:1.08;opacity:1}}
+@keyframes surgir{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
+@keyframes encher{to{transform:scaleX(1)}}
+@keyframes acender{to{background:var(--accent);color:var(--ink)}}
+@media print{.surge{opacity:1!important}}
